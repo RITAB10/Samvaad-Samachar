@@ -7,29 +7,91 @@ export class News extends Component {
     this.state = {
       articles: [],
       loading: false,
+      nextPage: null,
+      pageTokens:[null],
+      pageIndex:0,
     };
   }
-  async componentDidMount(){
-    let url="https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e";
-    let data= await fetch(url);
-    let parsedData= await data.json();
-    this.setState({articles:parsedData.results || []})
+  fetchNews = async (token) => {
+    this.setState({ loading: true });
+    let url = "https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&q=india";
+    if (token) {
+      url += `&page=${token}`;
+    }
+    let data = await fetch(url);
+    let parsedData = await data.json();
+    this.setState({
+      articles: parsedData.results || [],
+      nextPage: parsedData.nextPage || null,
+      loading: false,
+    });
+  };
+  componentDidMount() {
+    this.fetchNews(null);
   }
+  // async componentDidMount() {
+  //   let url =
+  //     "https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&q=india";
+  //   let data = await fetch(url);
+  //   let parsedData = await data.json();
+  //   this.setState({ articles: parsedData.results || [] });
+  // }
+  handleNextClick = async () => {
+    if (!this.state.nextPage) return;
+
+    const newIndex = this.state.pageIndex + 1;
+    const tokens = [...this.state.pageTokens];
+    tokens[newIndex] = this.state.nextPage; // save the token for this new page
+
+    this.setState({ pageIndex: newIndex, pageTokens: tokens });
+    await this.fetchNews(this.state.nextPage);
+  };
+
+  handlePrevClick = async () => {
+    if (this.state.pageIndex === 0) return;
+
+    const newIndex = this.state.pageIndex - 1;
+    this.setState({ pageIndex: newIndex });
+    await this.fetchNews(this.state.pageTokens[newIndex]);
+  };
   render() {
     return (
       <div className="container my-3">
         <h2>Samvaad-Samachar - Top Headlines</h2>
         <div className="row row-gap-5">
-        {this.state.articles.map((element)=>{
-          return <div className="col-4 my-5" style={{marginBottom:"17rem"}} key={element.article_id}>
-            <Newsitem
-              title={element.title?element.title.slice(0,40):""}
-              description={element.description?element.description.slice(0,88):""}
-              imageurl={element.image_url?element.image_url:""}
-              link={element.link?element.link:""}
-            />
-          </div>
-        })}
+          {this.state.articles.map((element) => {
+            return (
+              <div
+                className="col-4 my-5"
+                style={{ marginBottom: "17rem" }}
+                key={element.article_id}
+              >
+                <Newsitem
+                  title={element.title ? element.title.slice(0, 40) : ""}
+                  description={
+                    element.description ? element.description.slice(0, 88) : ""
+                  }
+                  imageurl={element.image_url ? element.image_url : ""}
+                  link={element.link ? element.link : ""}
+                />
+              </div>
+            );
+          })}
+        </div>
+        <div className="container d-flex justify-content-between">
+          <button type="button" className="theme-inverse btn-solid btn-styled" onClick={this.handlePrevClick} disabled={this.state.pageIndex === 0 || this.state.loading}>
+            <svg className="bi me-1" width="16" height="16" aria-hidden="true">
+              <use href="#arrow-left" />
+            </svg>
+            &larr;Previous
+          </button>
+          <p>Page: {this.state.pageIndex+1}</p>
+          <button type="button" className="theme-inverse btn-solid btn-styled" onClick={this.handleNextClick} disabled={!this.state.nextPage || this.state.loading}>
+            <svg className="bi me-1" width="16" height="16" aria-hidden="true">
+              <use href="#arrow-left" />
+            </svg>
+            Next&rarr;
+          </button>
         </div>
       </div>
     );
