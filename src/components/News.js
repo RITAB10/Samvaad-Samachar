@@ -1,5 +1,6 @@
 import React, { Component } from "react";
 import Newsitem from "../Newsitem";
+import Spinner from "./Spinner";
 
 export class News extends Component {
   constructor() {
@@ -14,7 +15,7 @@ export class News extends Component {
   }
   fetchNews = async (token) => {
     this.setState({ loading: true });
-    let url = "https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&q=india";
+    let url = `https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&q=${this.props.country}&size=${this.props.size}`;
     if (token) {
       url += `&page=${token}`;
     }
@@ -57,13 +58,14 @@ export class News extends Component {
   render() {
     return (
       <div className="container my-3">
-        <h2>Samvaad-Samachar - Top Headlines</h2>
+        <h1 className="text-center">Samvaad-Samachar - Top Headlines</h1>
+        {this.state.loading && <Spinner/>}
         <div className="row row-gap-5">
-          {this.state.articles.map((element) => {
+          {!this.state.loading && this.state.articles.map((element) => {
             return (
               <div
                 className="col-4 my-5"
-                style={{ marginBottom: "17rem" }}
+                style={{ marginBottom: "20rem" }}
                 key={element.article_id}
               >
                 <Newsitem
