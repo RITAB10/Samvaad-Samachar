@@ -9,7 +9,7 @@ export default class App extends Component {
       <div>
         {/* pub_2982bb8d4d6d47b3933df50c18fe0f5e */}
         <Navbar/>
-        <News size={9} country="india"/>
+        <News size={9} country="india" category="food"/>
       </div>
     )
   }

@@ -6,8 +6,8 @@ export class Newsitem extends Component {
     let {title,description,imageurl,link}=this.props;
     return (
       <div className="my-8">
-        <section className="card" style={{maxWidth: '350px',width:'350px',height:'200px'}}>
-          <img src={imageurl?imageurl:noimage} className="card-img-top" alt="not found" style={{maxHeight:'200px'}}/>
+        <section className="card" style={{maxWidth: '23rem',width:'23rem',height:'13rem'}}>
+          <img src={imageurl?imageurl:noimage} className="card-img-top" alt="not found" style={{maxHeight:'13rem'}}/>
           <div className="card-body">
             <h4 className="card-title">{title}...</h4>
             <p className="card-text">{description}...</p>

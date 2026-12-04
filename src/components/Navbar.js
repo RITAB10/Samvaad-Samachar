@@ -38,13 +38,53 @@ export class Navbar extends Component {
               <div className="drawer-body">
                 <ul className="navbar-nav">
                   <li className="nav-item">
-                    <a className="nav-link active" aria-current="page" href="/">
+                    <a className="nav-link " aria-current="page" href="/">
                       Home
                     </a>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link active" href="/about">
+                    <a className="nav-link " href="/about">
                       About
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Business
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Politics
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Technology
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Sports
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Science
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Health
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Food
+                    </a>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link " href="/about">
+                      Education
                     </a>
                   </li>
                 </ul>
