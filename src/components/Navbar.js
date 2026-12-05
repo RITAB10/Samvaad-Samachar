@@ -1,14 +1,14 @@
 import React, { Component } from "react";
-
+import { Link } from "react-router-dom";
 export class Navbar extends Component {
   render() {
     return (
       <div>
         <nav className="navbar sm:navbar-expand bg-1 fg-2" data-bs-theme="dark">
           <div className="container-fluid">
-            <a className="navbar-brand" href="/">
+            <Link className="navbar-brand" to="/">
               Samvaad-Samachar
-            </a>
+            </Link>
             <button
               className="btn-icon navbar-toggler"
               type="button"
@@ -38,54 +38,54 @@ export class Navbar extends Component {
               <div className="drawer-body">
                 <ul className="navbar-nav">
                   <li className="nav-item">
-                    <a className="nav-link " aria-current="page" href="/">
+                    <Link className="nav-link " aria-current="page" to="/">
                       Home
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
-                      About
-                    </a>
-                  </li>
-                  <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/business">
                       Business
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/politics">
                       Politics
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/technology">
                       Technology
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/sports">
                       Sports
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/science">
                       Science
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/health">
                       Health
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/food">
                       Food
-                    </a>
+                    </Link>
                   </li>
                   <li className="nav-item">
-                    <a className="nav-link " href="/about">
+                    <Link className="nav-link " to="/education">
                       Education
-                    </a>
+                    </Link>
+                  </li>
+                  <li className="nav-item">
+                    <Link className="nav-link " to="/entertainment">
+                      Entertainment
+                    </Link>
                   </li>
                 </ul>
               </div>
