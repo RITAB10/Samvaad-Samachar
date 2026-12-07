@@ -85,6 +85,9 @@ export class News extends Component {
                   }
                   imageurl={element.image_url ? element.image_url : ""}
                   link={element.link ? element.link : ""}
+                  creator={element.creator?element.creator:"Unknown"}
+                  pubDate={element.pubDate?element.pubDate:"dates not given"}
+                  source_name={element.source_name?element.source_name:"Unknown"}
                 />
               </div>
             );
