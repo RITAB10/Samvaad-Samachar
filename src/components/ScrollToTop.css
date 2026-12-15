@@ -1,0 +1,48 @@
+.go-up-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 54px;
+  height: 54px;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  box-shadow: 0 6px 18px rgba(37, 117, 252, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+
+  /* hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.8);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s,
+    box-shadow 0.3s ease;
+}
+
+.go-up-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.go-up-btn:hover {
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 10px 25px rgba(106, 17, 203, 0.5);
+}
+
+.go-up-btn:hover svg {
+  animation: nudge-up 0.6s ease infinite alternate;
+}
+
+.go-up-btn:active {
+  transform: scale(0.95);
+}
+
+@keyframes nudge-up {
+  from { transform: translateY(2px); }
+  to   { transform: translateY(-3px); }
+}

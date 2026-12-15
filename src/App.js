@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import React, { Component } from "react";
 import News from "./components/News";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 export default class App extends Component {
   render() {
     return (
@@ -112,6 +113,7 @@ export default class App extends Component {
             />
           </Routes>
         </Router>
+        <ScrollToTop />
       </div>
     );
   }
