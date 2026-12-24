@@ -32,19 +32,23 @@ export class News extends Component {
     document.title = `${this.capitalize(this.props.category)} - Samvaad-Samachar`;
   }
   fetchNews = async (token) => {
+    this.props.setProgress(10);
     this.setState({ loading: true });
     let url = `https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&country=${this.props.country}&size=${this.props.size}&category=${this.props.category}`;
     if (token) {
       url += `&page=${token}`;
     }
     let data = await fetch(url);
+    this.props.setProgress(30);
     let parsedData = await data.json();
+    this.props.setProgress(70);
     this.setState({
       articles: parsedData.results || [],
       nextPage: parsedData.nextPage || null,
       loading: false,
       totalResults:parsedData.totalResults
     });
+    this.props.setProgress(100);
   };
   componentDidMount() {
     this.fetchNews(null);

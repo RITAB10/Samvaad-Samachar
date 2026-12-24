@@ -4,18 +4,35 @@ import React, { Component } from "react";
 import News from "./components/News";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import LoadingBar from "react-top-loading-bar";
+
 export default class App extends Component {
+  state = {
+    progress: 0,
+  };
+
+  setProgress=(progress)=> {
+    this.setState({ progress: progress });
+  }
+
   render() {
     return (
       <div>
         <Router>
           <Navbar />
+          <LoadingBar color="#fb0c7f" progress={this.state.progress} shadow={true} height={3}/>
           <Routes>
             <Route
               exact
               path="/"
               element={
-                <News key="top" size={9} country="india" category="top" />
+                <News
+                  setProgress={this.setProgress}
+                  key="top"
+                  size={9}
+                  country="india"
+                  category="top"
+                />
               }
             />
             <Route
@@ -23,6 +40,7 @@ export default class App extends Component {
               path="/business"
               element={
                 <News
+                  setProgress={this.setProgress}
                   key="business"
                   size={9}
                   country="india"
@@ -35,6 +53,7 @@ export default class App extends Component {
               path="/politics"
               element={
                 <News
+                  setProgress={this.setProgress}
                   key="politics"
                   size={9}
                   country="india"
@@ -47,6 +66,7 @@ export default class App extends Component {
               path="/technology"
               element={
                 <News
+                  setProgress={this.setProgress}
                   key="technology"
                   size={9}
                   country="india"
@@ -58,7 +78,13 @@ export default class App extends Component {
               exact
               path="/sports"
               element={
-                <News key="sports" size={9} country="india" category="sports" />
+                <News
+                  setProgress={this.setProgress}
+                  key="sports"
+                  size={9}
+                  country="india"
+                  category="sports"
+                />
               }
             />
             <Route
@@ -66,6 +92,7 @@ export default class App extends Component {
               path="/science"
               element={
                 <News
+                  setProgress={this.setProgress}
                   key="science"
                   size={9}
                   country="india"
@@ -77,14 +104,26 @@ export default class App extends Component {
               exact
               path="/health"
               element={
-                <News key="health" size={9} country="india" category="health" />
+                <News
+                  setProgress={this.setProgress}
+                  key="health"
+                  size={9}
+                  country="india"
+                  category="health"
+                />
               }
             />
             <Route
               exact
               path="/food"
               element={
-                <News key="food" size={9} country="india" category="food" />
+                <News
+                  setProgress={this.setProgress}
+                  key="food"
+                  size={9}
+                  country="india"
+                  category="food"
+                />
               }
             />
             <Route
@@ -92,6 +131,7 @@ export default class App extends Component {
               path="/education"
               element={
                 <News
+                  setProgress={this.setProgress}
                   key="education"
                   size={9}
                   country="india"
@@ -104,6 +144,7 @@ export default class App extends Component {
               path="/entertainment"
               element={
                 <News
+                  setProgress={this.setProgress}
                   key="entertainment"
                   size={9}
                   country="india"
