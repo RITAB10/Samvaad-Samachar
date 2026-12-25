@@ -7,20 +7,27 @@ import ScrollToTop from "./components/ScrollToTop";
 import LoadingBar from "react-top-loading-bar";
 
 export default class App extends Component {
+  apiKey = process.env.REACT_APP_NEWS_API;
+
   state = {
     progress: 0,
   };
 
-  setProgress=(progress)=> {
+  setProgress = (progress) => {
     this.setState({ progress: progress });
-  }
+  };
 
   render() {
     return (
       <div>
         <Router>
           <Navbar />
-          <LoadingBar color="#fb0c7f" progress={this.state.progress} shadow={true} height={3}/>
+          <LoadingBar
+            color="#fb0c7f"
+            progress={this.state.progress}
+            shadow={true}
+            height={3}
+          />
           <Routes>
             <Route
               exact
@@ -28,6 +35,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="top"
                   size={9}
                   country="india"
@@ -41,6 +49,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="business"
                   size={9}
                   country="india"
@@ -54,6 +63,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="politics"
                   size={9}
                   country="india"
@@ -67,6 +77,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="technology"
                   size={9}
                   country="india"
@@ -80,6 +91,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="sports"
                   size={9}
                   country="india"
@@ -93,6 +105,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="science"
                   size={9}
                   country="india"
@@ -106,6 +119,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="health"
                   size={9}
                   country="india"
@@ -119,6 +133,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="food"
                   size={9}
                   country="india"
@@ -132,6 +147,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="education"
                   size={9}
                   country="india"
@@ -145,6 +161,7 @@ export default class App extends Component {
               element={
                 <News
                   setProgress={this.setProgress}
+                  apiKey={this.apiKey}
                   key="entertainment"
                   size={9}
                   country="india"

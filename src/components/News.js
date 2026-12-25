@@ -34,14 +34,12 @@ export class News extends Component {
   fetchNews = async (token) => {
     this.props.setProgress(10);
     this.setState({ loading: true });
-    let url = `https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&country=${this.props.country}&size=${this.props.size}&category=${this.props.category}`;
+    let url = `https://newsdata.io/api/1/latest?apikey=${this.props.apiKey}&country=${this.props.country}&size=${this.props.size}&category=${this.props.category}`;
     if (token) {
       url += `&page=${token}`;
     }
     let data = await fetch(url);
-    this.props.setProgress(30);
     let parsedData = await data.json();
-    this.props.setProgress(70);
     this.setState({
       articles: parsedData.results || [],
       nextPage: parsedData.nextPage || null,
@@ -53,36 +51,11 @@ export class News extends Component {
   componentDidMount() {
     this.fetchNews(null);
   }
-  // async componentDidMount() {
-  //   let url =
-  //     "https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&q=india";
-  //   let data = await fetch(url);
-  //   let parsedData = await data.json();
-  //   this.setState({ articles: parsedData.results || [] });
-  // }
-  // handleNextClick = async () => {
-  //   if (!this.state.nextPage) return;
-
-  //   const newIndex = this.state.pageIndex + 1;
-  //   const tokens = [...this.state.pageTokens];
-  //   tokens[newIndex] = this.state.nextPage; // save the token for this new page
-
-  //   this.setState({ pageIndex: newIndex, pageTokens: tokens });
-  //   await this.fetchNews(this.state.nextPage);
-  // };
-
-  // handlePrevClick = async () => {
-  //   if (this.state.pageIndex === 0) return;
-
-  //   const newIndex = this.state.pageIndex - 1;
-  //   this.setState({ pageIndex: newIndex });
-  //   await this.fetchNews(this.state.pageTokens[newIndex]);
-  // };
 
   fetchMore = async () => {
   if (!this.state.nextPage) return;
 
-  let url = `https://newsdata.io/api/1/latest?apikey=pub_2982bb8d4d6d47b3933df50c18fe0f5e&country=${this.props.country}&size=${this.props.size}&category=${this.props.category}&page=${this.state.nextPage}`;
+  let url = `https://newsdata.io/api/1/latest?apikey=${this.props.apiKey}&country=${this.props.country}&size=${this.props.size}&category=${this.props.category}&page=${this.state.nextPage}`;
 
   let data = await fetch(url);
   let parsedData = await data.json();
